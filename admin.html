@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="theme-color" content="#accbee">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administrador</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body class="min-h-screen py-8">
+    <div class="max-w-4xl mx-auto px-4">
+        <header class="relative text-center mb-8 fade-in">
+            <h1 class="text-3xl font-bold text-blue-600 mb-2">Panel de Administrador</h1>
+            <p class="text-gray-600">Gestiona los usuarios de la aplicación</p>
+            <div class="absolute top-0 left-0">
+                <button id="logoutButton" class="px-3 py-1 text-sm bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300">
+                    Cerrar Sesión
+                </button>
+            </div>
+        </header>
+
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-4 gap-4">
+                <h2 class="text-xl font-semibold text-gray-800">Lista de Usuarios</h2>
+                <button id="export-users-pdf" class="px-4 py-2 text-sm bg-red-500 text-white rounded-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-500 flex items-center justify-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd" /></svg>
+                    <span>Exportar a PDF</span>
+                </button>
+            </div>
+            <!-- Controles de ordenación -->
+            <div class="flex space-x-2 mb-4">
+                <button id="sort-by-name" class="px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-1"><span>Nombre</span></button>
+                <button id="sort-by-status" class="px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500 flex items-center space-x-1"><span>Estado</span></button>
+            </div>
+            <!-- Barra de búsqueda -->
+            <div class="relative mb-4">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3"><svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg></span>
+                <input type="text" id="search-user-input" placeholder="Buscar por nombre de usuario..." class="w-full p-2 pl-10 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:border-gray-600">
+            </div>
+            <div id="user-list" class="space-y-3">
+                <p class="text-center text-gray-500 py-8 italic">Cargando usuarios...</p>
+            </div>
+            <!-- Controles de paginación -->
+            <div id="pagination-controls" class="flex justify-center items-center space-x-2 mt-6">
+                <!-- Los botones de paginación se generarán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script src="toast.js"></script>
+    <script src="modal.js"></script>
+
+    <script src="admin.js"></script>
+    <script src="theme.js"></script>
+
+    <!-- Indicador de modo offline -->
+    <div id="offline-indicator" class="hidden fixed bottom-4 right-4 bg-gray-800 text-white px-5 py-3 rounded-lg shadow-lg z-50 flex items-center space-x-3 transition-transform duration-300 ease-out">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m-12.728 0a9 9 0 010-12.728m12.728 0L5.636 18.364m12.728 0L5.636 5.636"></path></svg>
+        <span>Estás sin conexión</span>
+    </div>
+</body>
+
+<!-- Contenedor para notificaciones (toasts) -->
+<div id="toast-container" class="fixed top-5 right-5 z-50 space-y-2">
+    <!-- Las notificaciones se añadirán aquí dinámicamente -->
+</div>
+</html>

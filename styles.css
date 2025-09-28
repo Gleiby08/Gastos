@@ -1,0 +1,161 @@
+/* Definición de variables de color para los temas */
+:root {
+    --color-bg-primary: #e7f0fd;
+    --color-bg-gradient-start: #accbee;
+    --color-bg-gradient-end: #e7f0fd;
+    --color-card-bg: rgba(255, 255, 255, 0.7);
+    --color-card-border: rgba(255, 255, 255, 0.3);
+    --color-text-primary: #1f2937; /* gray-800 */
+    --color-text-secondary: #4b5563; /* gray-600 */
+    --color-text-muted: #6b7280; /* gray-500 */
+    --color-item-bg: #f9fafb; /* gray-50 */
+    --color-item-bg-hover: #f3f4f6; /* gray-100 */
+    --color-input-border: #d1d5db; /* gray-300 */
+    --color-flash-update-bg: #a7f3d0; /* green-200 */
+}
+
+html.dark {
+    --color-bg-primary: #111827; /* gray-900 */
+    --color-bg-gradient-start: #1f2937; /* gray-800 */
+    --color-bg-gradient-end: #111827; /* gray-900 */
+    --color-card-bg: rgba(31, 41, 55, 0.7); /* gray-800 con alpha */
+    --color-card-border: rgba(55, 65, 81, 0.5); /* gray-700 con alpha */
+    --color-text-primary: #f9fafb; /* gray-50 */
+    --color-text-secondary: #d1d5db; /* gray-300 */
+    --color-text-muted: #9ca3af; /* gray-400 */
+    --color-item-bg: #1f2937; /* gray-800 */
+    --color-item-bg-hover: #374151; /* gray-700 */
+    --color-input-border: #4b5563; /* gray-600 */
+    --color-flash-update-bg: #059669; /* green-700 */
+}
+
+/* Animaciones personalizadas */
+.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+@keyframes slideIn {
+    from { transform: translateX(-10px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Estilos de validación */
+.invalid-input {
+    border-color: #ef4444; /* red-500 */
+    box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+/* Nuevo fondo agradable y profesional */
+body {
+    background-color: var(--color-bg-primary);
+    background-image: linear-gradient(to top, var(--color-bg-gradient-start) 0%, var(--color-bg-gradient-end) 100%);
+    background-attachment: fixed;
+    color: var(--color-text-secondary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Efecto de vidrio esmerilado para las tarjetas */
+.bg-white {
+    background-color: var(--color-card-bg) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-card-border);
+    transition: background-color 0.3s ease;
+}
+
+/* Ajustes para elementos específicos en modo oscuro */
+.dark .text-gray-800 { color: var(--color-text-primary) !important; }
+.dark .text-gray-700 { color: var(--color-text-secondary) !important; }
+.dark .text-gray-600 { color: var(--color-text-secondary) !important; }
+.dark .text-gray-900 { color: var(--color-text-primary) !important; }
+.dark .text-gray-500 { color: var(--color-text-muted) !important; }
+
+.dark .bg-gray-50 { background-color: var(--color-item-bg) !important; }
+.dark .bg-gray-200 { background-color: #374151 !important; } /* gray-700 */
+.dark .hover\:bg-gray-100:hover { background-color: var(--color-item-bg-hover) !important; }
+.dark .hover\:bg-gray-300:hover { background-color: #4b5563 !important; } /* gray-600 */
+
+.dark .border-gray-300 { border-color: var(--color-input-border) !important; }
+.dark .border-gray-200 { border-color: #374151 !important; } /* gray-700 */
+
+.dark input, .dark select, .dark textarea {
+    background-color: #374151; /* gray-700 */
+    color: var(--color-text-primary);
+}
+
+.dark ::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+}
+
+/* Estilos para el indicador de modo offline */
+#offline-indicator {
+    transform: translateY(100px);
+}
+
+#offline-indicator.show {
+    display: flex;
+    transform: translateY(0);
+}
+
+/* Animación para eliminar un gasto */
+@keyframes fade-out-slide-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    max-height: 100px; /* Altura aproximada de un item */
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+.item-deleting {
+  animation: fade-out-slide-left 0.5s ease-out forwards;
+  overflow: hidden;
+}
+
+/* Animación para actualizar un gasto */
+@keyframes flash-update {
+  0% { background-color: var(--color-item-bg); }
+  50% { background-color: var(--color-flash-update-bg); }
+  100% { background-color: var(--color-item-bg); }
+}
+.item-updated {
+  animation: flash-update 1s ease-out;
+}
+
+/* --- Mejoras de Accesibilidad (a11y) --- */
+
+/* Estilo de foco visible para navegación por teclado */
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid #3b82f6; /* blue-500 */
+    outline-offset: 2px;
+}
+
+/* --- Estilos y Animaciones para el Modal --- */
+@keyframes modal-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes modal-scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes modal-scale-out {
+  from { transform: scale(1); opacity: 1; }
+  to { transform: scale(0.95); opacity: 0; }
+}
+
+.modal-fade-in { animation: modal-fade-in 0.2s ease-out forwards; }
+.modal-fade-out { animation: modal-fade-out 0.2s ease-in forwards; }
+.modal-scale-in { animation: modal-scale-in 0.2s ease-out forwards; }
+.modal-scale-out { animation: modal-scale-out 0.2s ease-in forwards; }
